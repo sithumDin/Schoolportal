@@ -26,22 +26,68 @@ npm run build                    # or: npm run dev
 php artisan serve                # http://localhost:8000
 ```
 
-## Demo logins
+## Demo school
 
-Password for all: `password123`. Log in with the teacher number.
+Load it with `php artisan migrate:fresh --seed`. **This erases everything in the database**, so use it
+only on a development machine. The seeder refuses to run when `APP_ENV=production`. All teacher and
+student names, marks and attendance are made up.
 
-| Teacher number | Who |
-|---|---|
-| T001 | Admin |
-| T002 | Viewer |
-| T003 / T004 | Class teacher 6-A / 6-B |
-| T005 / T006 | Class teacher 10-A / 10-B |
-| T007 / T008 | Class teacher 12-Science / 12-Commerce |
-| T009 / T010 | Subject teachers |
-| T011 | Waiting for approval |
-| T012 (NIC 198000000012) | Not set up yet: try **Set up account** |
+### Logins
 
-All names are made up. The demo seeder refuses to run when `APP_ENV=production`.
+Password for every account: `password123`. Log in with the teacher number or the NIC.
+
+| Teacher no. | NIC | Name | Role | Class teacher of |
+|---|---|---|---|---|
+| T001 | 198000000001 | එස්. විදුහල්පති | Admin | |
+| T002 | 198000000002 | කේ. අංශ ප්‍රධානී | Viewer (read-only) | |
+| T003 | 198000000003 | ඒ. බී. පෙරේරා | Teacher | 6-A |
+| T004 | 198000000004 | ඩබ්. එම්. සිල්වා | Teacher | 6-B |
+| T005 | 198000000005 | ආර්. පී. ජයසිංහ | Teacher | 10-A |
+| T006 | 198000000006 | එන්. කේ. බණ්ඩාර | Teacher | 10-B |
+| T007 | 198000000007 | ටී. ජී. හේරත් | Teacher | 12-Science |
+| T008 | 198000000008 | එම්. ඩී. කුමාර | Teacher | 12-Commerce |
+| T009 | 198000000009 | පී. එල්. රත්නායක | Subject teacher | |
+| T010 | 198000000010 | යූ. එස්. ගුණවර්ධන | Subject teacher | |
+| T011 | 198000000011 | ඩී. අලුත් ගුරු | Waiting for the admin's approval (cannot log in yet) | |
+| T012 | 198000000012 | එෆ්. නව ගුරු | No account yet: use **Set up account** | |
+
+T003 to T008 also teach subjects in other classes. Admins see the full list under
+**Subject teachers**.
+
+### Classes and students
+
+| Class | Students (admission numbers) | Marks waiting for approval | Taught by | Approve as |
+|---|---|---|---|---|
+| 6-A | 35 (1001–1035) | Mathematics | T004 | T003 |
+| 6-B | 35 (1036–1070) | Mathematics | T005 | T004 |
+| 10-A | 35 (1071–1105) | Mathematics | T006 | T005 |
+| 10-B | 35 (1106–1140) | Mathematics | T007 | T006 |
+| 12-Science | 35 (1141–1175) | Physics | T008 | T007 |
+| 12-Commerce | 35 (1176–1210) | Business Studies | T009 | T008 |
+
+There are three terms. Term 1 is locked; terms 2 and 3 are open; term 3 is the current one. In term 3
+each class also has one half-entered (draft) subject and one not started, so reports show as
+provisional.
+
+### Things to try
+
+| Demo | Log in as | Steps |
+|---|---|---|
+| Enter marks | T005 | **Enter marks** → 10-A → a subject → type a mark, press Next; **AB** for absent |
+| Send marks for approval | T007 | **Enter marks** → 10-A → Home Economics (a draft) → finish it → **Review & Submit** → **Send for approval**; then approve as T005 |
+| Approve or send back | T005 | Yellow box on the home screen → **Check** → **Approve**, or **Send back** with a reason |
+| Locked term | T005 | **Enter marks** → Term 1: marks can be read but not changed |
+| Daily attendance | T005 | **Mark attendance** → tap absent students, or type their admission numbers → **Submit** |
+| Attendance summaries | T005 | **Monthly summary** and **Annual summary** |
+| Reports and printing | T005 | **Print reports** → mark sheet, progress reports, low-mark lists, office report, register → **Print** or **Excel** |
+| Add or edit a student | T005 | **Students of my class** → add or edit |
+| Read-only access | T002 | Open any class's reports; there is nothing to change |
+| Account setup | not logged in | **Set up account** → NIC `198000000012`, teacher no. `T012` → fill the form |
+| Approve an account | T001 | **Teachers** → approve T011 (or T012 after setting it up) |
+| Reset a password | T001 | **Teachers** → **Reset password** → note the 8-digit number → log in as that teacher |
+| Excel import | T001 | **Excel import** → download a template, fill it, upload, check the preview |
+| School settings | T001 | **Settings** → name, logo, pass mark, report ranges |
+| Language | anyone | **සිං / EN** at the top of any screen |
 
 ## Tests
 
