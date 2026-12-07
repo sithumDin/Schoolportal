@@ -1,0 +1,35 @@
+/*
+ * Report sheets. Everything about printing lives here and in views/reports so a
+ * Chromium-based PDF generator can later render the same pages.
+ */
+.sheet { background: #fff; color: #000; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 1rem; overflow-x: auto; margin-bottom: 1rem; }
+.report { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+.report th, .report td { border: 1px solid #475569; padding: 0.2rem 0.4rem; text-align: left; vertical-align: middle; }
+.report th { font-weight: 600; background: #f1f5f9; }
+.report .num { text-align: center; white-space: nowrap; }
+.report th.plain, .report td.plain { border: 0; background: transparent; padding-left: 0; padding-right: 0; font-weight: 400; }
+.report tfoot td { font-weight: 600; background: #f8fafc; }
+.report-head { text-align: center; padding-bottom: 0.4rem; }
+.report-head .school { font-size: 1.15rem; font-weight: 700; }
+.report-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.25rem; font-size: 0.8125rem; }
+.signatures { display: flex; justify-content: space-between; gap: 1.5rem; margin-top: 3rem; break-inside: avoid; font-size: 0.8125rem; }
+.signatures div { flex: 1; border-top: 1px dotted #000; padding-top: 0.25rem; text-align: center; }
+.avoid-break { break-inside: avoid; }
+/* Wide grids: admission number and name take only the room they need. */
+.report.compact tbody td:nth-child(-n+2) { width: 1%; white-space: nowrap; }
+
+@media print {
+    @page { size: A4 portrait; margin: 10mm; }
+    html { font-size: 12px; }
+    body { background: #fff !important; }
+    .no-print { display: none !important; }
+    .print-reset { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+    .sheet { border: 0; border-radius: 0; padding: 0; margin: 0; overflow: visible; }
+    .sheet + .sheet { break-before: page; }
+    .report { line-height: 1.25; }
+    .report-head { line-height: 1.2; padding-bottom: 0.15rem; }
+    .report thead { display: table-header-group; break-inside: avoid; }
+    .report tfoot { display: table-row-group; }
+    .report tr { break-inside: avoid; }
+    .report th, .report tfoot td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
