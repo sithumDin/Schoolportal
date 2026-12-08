@@ -134,4 +134,25 @@
             </section>
         </div>
     @endif
+
+    @if ($history->isNotEmpty())
+        <details class="card mt-4" @if ($submission?->isPending() && $canApprove) open @endif>
+            <summary class="min-h-11 cursor-pointer content-center font-semibold">{{ __('marks.history') }} ({{ $history->count() }})</summary>
+            <div class="table-wrap table-stack mt-2">
+                <table class="table">
+                    <thead><tr><th>{{ __('marks.history_student') }}</th><th>{{ __('marks.history_change') }}</th><th>{{ __('admin.who') }}</th><th>{{ __('admin.when') }}</th></tr></thead>
+                    <tbody>
+                        @foreach ($history as $h)
+                            <tr>
+                                <td class="stack-title">{{ $h['student']->admission_no }} · {{ $h['student']->name_with_initials }}</td>
+                                <td class="whitespace-nowrap" data-label="{{ __('marks.history_change') }}">{{ $h['old'] }} → <strong>{{ $h['new'] }}</strong></td>
+                                <td data-label="{{ __('admin.who') }}">{{ $h['who'] }}</td>
+                                <td class="whitespace-nowrap" data-label="{{ __('admin.when') }}">{{ $h['when'] }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </details>
+    @endif
 </x-layouts::app>

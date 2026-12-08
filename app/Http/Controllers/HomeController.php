@@ -8,6 +8,7 @@ use App\Models\Teacher;
 use App\Models\TeachingAssignment;
 use App\Services\AttendanceService;
 use App\Services\ClassRoster;
+use App\Services\DailyOverview;
 use App\Services\ImportService;
 use App\Services\SchoolCalendar;
 use App\Services\SchoolSettings;
@@ -17,7 +18,7 @@ use Illuminate\Support\Facades\Storage;
 
 class HomeController extends Controller
 {
-    public function dashboard(Request $request, ClassRoster $roster, AttendanceService $attendance, SchoolCalendar $calendar)
+    public function dashboard(Request $request, ClassRoster $roster, AttendanceService $attendance, SchoolCalendar $calendar, DailyOverview $overview)
     {
         $user = $request->user();
         $year = AcademicYear::current();
@@ -35,11 +36,18 @@ class HomeController extends Controller
             ];
         }
 
-        $waiting = $class && $term
-            ? MarkSubmission::where(['class_id' => $class->id, 'term_id' => $term->id, 'status' => 'pending'])->with(['subject', 'submitter'])->get()
-            : collect();
+        // The principal (admin) sees every class and term of this year; a class teacher sees their own class.
+        $waiting = match (true) {
+            $user->isAdmin() => MarkSubmission::where('status', 'pending')
+                ->whereHas('schoolClass', fn ($q) => $q->inCurrentYear()),
+            $class && $term => MarkSubmission::where(['class_id' => $class->id, 'term_id' => $term->id, 'status' => 'pending']),
+            default => null,
+        };
+        $waiting = $waiting?->with(['schoolClass', 'subject', 'term', 'submitter'])
+            ->orderBy('class_id')->orderBy('term_id')->get() ?? collect();
 
         return view('dashboard', [
+            'daily' => $user->isAdmin() && $year ? $overview->build() : null,
             'waiting' => $waiting,
             'year' => $year,
             'term' => $term,

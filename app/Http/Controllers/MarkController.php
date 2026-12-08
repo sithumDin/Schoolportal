@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AcademicYear;
+use App\Models\AuditLog;
 use App\Models\Mark;
 use App\Models\MarkSubmission;
 use App\Models\SchoolClass;
@@ -12,6 +13,7 @@ use App\Models\Term;
 use App\Services\AccessibleClasses;
 use App\Services\ClassRoster;
 use App\Services\MarkEntryService;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
@@ -80,6 +82,7 @@ class MarkController extends Controller
             'submission' => $submission,
             'enteredBy' => $enteredBy,
             'lastEdit' => $lastEdit,
+            'history' => $this->history((clone $classMarks)->with('student')->get()->keyBy('id')),
             'config' => [
                 'students' => $students->map(fn (Student $s) => [
                     'id' => $s->id,
@@ -160,6 +163,24 @@ class MarkController extends Controller
         $entry->sendBack($class, $subject, $term, $data['note']);
 
         return redirect()->route('dashboard')->with('big', [__('marks.sent_back'), $class->display_name.' · '.$subject->displayName()]);
+    }
+
+    /** Latest changes to already entered marks: which student, from what to what, who and when. */
+    private function history(Collection $marks): \Illuminate\Support\Collection
+    {
+        // The log holds only the fields that changed.
+        $shown = fn (array $v) => ! empty($v['is_absent']) ? 'AB' : (isset($v['mark']) ? (string) (float) $v['mark'] : '—');
+
+        return AuditLog::where(['auditable_type' => 'Mark', 'action' => 'updated'])
+            ->whereIn('auditable_id', $marks->keys())
+            ->with('teacher')->latest('id')->limit(50)->get()
+            ->map(fn (AuditLog $log) => [
+                'student' => $marks[$log->auditable_id]->student,
+                'old' => $shown($log->old_values ?? []),
+                'new' => $shown($log->new_values ?? []),
+                'who' => $log->teacher?->displayName() ?? '—',
+                'when' => $log->created_at->format('Y-m-d H:i'),
+            ]);
     }
 
     private function checkApproval(SchoolClass $class, Subject $subject, Term $term): void

@@ -69,4 +69,10 @@ class Teacher extends Authenticatable
             ->whereHas('academicYear', fn ($q) => $q->where('is_current', true))
             ->first();
     }
+
+    /** Secrets and bookkeeping stay out; password changes have their own log line. */
+    public function auditValues(array $values): array
+    {
+        return array_diff_key($values, array_flip(['password', 'remember_token', 'must_change_password', 'created_at', 'updated_at', 'locale']));
+    }
 }
