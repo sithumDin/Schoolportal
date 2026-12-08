@@ -78,3 +78,28 @@ it('asks for approval again when another teacher changes approved marks', functi
     expect(MarkSubmission::sole())->status->toBe('pending')->approved_by->toBeNull()
         ->and((float) Mark::sole()->mark)->toBe(65.0);
 });
+
+it('lists pending marks to the principal, who can approve them', function () {
+    ($this->enter)($this->other, '70');
+    ($this->send)();
+    $principal = Teacher::factory()->create(['role' => 'admin']);
+
+    $this->flushSession();
+    $this->actingAs($principal)->get('/')->assertSee(__('dashboard.approvals_waiting'))->assertSee($this->url);
+    preg_match('/name="seen" value="(\w{40})"/', $this->get($this->url)->getContent(), $m);
+    $this->post($this->url.'/approve', ['seen' => $m[1]])->assertRedirect('/');
+
+    expect(MarkSubmission::sole())->status->toBe('submitted')->approved_by->toBe($principal->id);
+});
+
+it('shows who changed a mark, from what to what, and when', function () {
+    ($this->enter)($this->other, '70');
+    $this->travelTo(now()->setTime(10, 30));
+    ($this->enter)($this->s->teacher, 'AB');
+
+    ($this->classTeacher)()->get($this->url)
+        ->assertViewHas('history', fn ($history) => $history->count() === 1
+            && $history[0]['old'] === '70' && $history[0]['new'] === 'AB'
+            && $history[0]['who'] === $this->s->teacher->displayName()
+            && $history[0]['when'] === now()->format('Y-m-d H:i'));
+});

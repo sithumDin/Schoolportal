@@ -21,6 +21,10 @@
 
 - Sinhala font: the user asked for a simple, modern, clean one. Noto Sans Sinhala stays: Yaldevi and
   Gemunu Libre (as packaged) drop the mark on "ෝ", and Abhaya Libre is a traditional serif.
-- Mark approval (user request): marks submitted by anyone but the class teacher or an admin are
+- Mark approval (user request): marks submitted by anyone but the class teacher or an admin (principal) are
   `pending` until one of those approves them or sends them back with a reason. A later change by
   another teacher makes them pending again. Reports show them, marked provisional.
+- Sinhala font (user request, replaces the above where available): Iskoola Pota first. It is a
+  Microsoft font, so it is used from the computer and not shipped; Noto Sans Sinhala is the fallback.
+- Principal's home (user request): today's registers and attendance charts. A register first marked after
+  10:00 is late; later corrections do not change that. The time is `DailyOverview::DEADLINE`.

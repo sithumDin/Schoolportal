@@ -20,6 +20,16 @@ class MarkSubmission extends Model
         return ['submitted_at' => 'datetime', 'approved_at' => 'datetime'];
     }
 
+    public function schoolClass(): BelongsTo
+    {
+        return $this->belongsTo(SchoolClass::class, 'class_id');
+    }
+
+    public function term(): BelongsTo
+    {
+        return $this->belongsTo(Term::class);
+    }
+
     public function subject(): BelongsTo
     {
         return $this->belongsTo(Subject::class);

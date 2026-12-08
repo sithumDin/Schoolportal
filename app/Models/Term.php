@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Auditable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -9,7 +10,13 @@ use Illuminate\Support\Carbon;
 
 class Term extends Model
 {
-    use HasFactory;
+    use Auditable, HasFactory;
+
+    /** Changing is_open_for_marks is logged by the screen that does it. */
+    public function auditValues(array $values): array
+    {
+        return array_diff_key($values, array_flip(['is_open_for_marks', 'created_at', 'updated_at']));
+    }
 
     protected $fillable = ['academic_year_id', 'number', 'name_si', 'name_en', 'start_date', 'end_date', 'is_open_for_marks'];
 

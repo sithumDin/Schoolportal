@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Enums\TeacherStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Teacher;
+use App\Services\AuditLogger;
 use App\Support\Nic;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -58,6 +59,7 @@ class LoginController extends Controller
         $locale = $request->session()->get('locale');
         Auth::login($teacher, $request->boolean('remember'));
         $request->session()->regenerate();
+        app(AuditLogger::class)->log('login', $teacher);
 
         // A language picked on the login page wins over the saved one.
         if ($locale) {
@@ -70,6 +72,7 @@ class LoginController extends Controller
     public function destroy(Request $request)
     {
         $locale = app()->getLocale();
+        app(AuditLogger::class)->log('logout', $request->user());
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();

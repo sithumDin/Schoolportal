@@ -2,13 +2,20 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Auditable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class AcademicYear extends Model
 {
-    use HasFactory;
+    use Auditable, HasFactory;
+
+    /** Changing is_current is logged by the screen that does it. */
+    public function auditValues(array $values): array
+    {
+        return array_diff_key($values, array_flip(['is_current', 'created_at', 'updated_at']));
+    }
 
     protected $fillable = ['name', 'start_date', 'end_date', 'is_current'];
 

@@ -1,8 +1,8 @@
 <x-layouts::app :title="__('dashboard.title')">
-    <div class="mb-4">
-        <p class="text-xl font-bold">{{ __('dashboard.welcome', ['name' => auth()->user()->displayName()]) }}</p>
+    <div class="mb-4 rounded-2xl bg-linear-to-r from-primary-dark to-blue-600 p-5 text-white shadow-md md:p-6">
+        <p class="text-xl font-bold md:text-2xl">{{ __('dashboard.welcome', ['name' => auth()->user()->displayName()]) }}</p>
         @if ($term)
-            <p class="mt-1 flex flex-wrap items-center gap-2 text-slate-600">
+            <p class="mt-2 flex flex-wrap items-center gap-2 text-blue-100">
                 <span>{{ $year->name }} · {{ $term->displayName() }}</span>
                 <span class="{{ $term->is_open_for_marks ? 'badge-green' : 'badge-grey' }}">{{ $term->is_open_for_marks ? __('admin.open_for_marks') : __('admin.locked') }}</span>
             </p>
@@ -15,24 +15,8 @@
         <a href="{{ route('admin.teachers') }}" class="alert-warning mb-4 flex items-center justify-between gap-2 font-semibold">{{ __('dashboard.pending_accounts', ['count' => $pending]) }}<x-icon name="chevron" class="size-5" /></a>
     @endif
 
-    @if ($waiting->isNotEmpty())
-        <section class="mb-4 rounded-2xl border-2 border-amber-400 bg-amber-50 p-4" role="status">
-            <h2 class="flex items-center gap-3">
-                <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-amber-500 text-lg font-bold text-white">{{ $waiting->count() }}</span>
-                {{ __('dashboard.approvals_waiting') }}
-            </h2>
-            <div class="mt-3 grid gap-2 md:grid-cols-2">
-                @foreach ($waiting as $w)
-                    <a class="row-link" href="{{ route('marks.edit', [$w->class_id, $w->subject_id, $w->term_id]) }}">
-                        <span class="min-w-0 flex-1 leading-snug">
-                            <span class="block font-semibold">{{ $w->subject->displayName() }}</span>
-                            <span class="block text-sm text-slate-500">{{ $w->submitter?->displayName() }}</span>
-                        </span>
-                        <span class="btn-primary btn-small shrink-0">{{ __('marks.check') }}</span>
-                    </a>
-                @endforeach
-            </div>
-        </section>
+    @if ($daily)
+        <div class="mb-4"><x-daily-overview :$daily /></div>
     @endif
 
     @if ($status)
@@ -59,9 +43,9 @@
         <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($assignments->sortBy(fn ($a) => $submissions->get($a->class_id.':'.$a->subject_id)?->isSubmitted() ? 1 : 0) as $a)
                 @php $submission = $submissions->get($a->class_id.':'.$a->subject_id); @endphp
-                <a class="row-link" href="{{ route('marks.edit', [$a->class_id, $a->subject_id, $term->id]) }}">
+                <a class="row-link flex-wrap" href="{{ route('marks.edit', [$a->class_id, $a->subject_id, $term->id]) }}">
                     <span class="flex min-w-14 justify-center rounded-lg bg-primary-soft px-2 py-1 font-bold whitespace-nowrap text-primary">{{ $a->schoolClass->display_name }}</span>
-                    <span class="min-w-0 flex-1 leading-snug font-semibold">{{ $a->subject->displayName() }}</span>
+                    <span class="flex-1 leading-snug font-semibold">{{ $a->subject->displayName() }}</span>
                     <x-submission-badge :$submission />
                 </a>
             @endforeach
@@ -73,6 +57,27 @@
         <x-cards :items="$cards" />
     @else
         <div class="alert-info">{{ __('dashboard.nothing_assigned') }}</div>
+    @endif
+
+    @if ($waiting->isNotEmpty())
+        <section class="mt-6 rounded-2xl border-2 border-amber-400 bg-amber-50 p-4" role="status">
+            <h2 class="flex items-center gap-3">
+                <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-amber-500 text-lg font-bold text-white">{{ $waiting->count() }}</span>
+                {{ __('dashboard.approvals_waiting') }}
+            </h2>
+            <div class="mt-3 grid gap-2 md:grid-cols-2">
+                @foreach ($waiting as $w)
+                    <a class="row-link" href="{{ route('marks.edit', [$w->class_id, $w->subject_id, $w->term_id]) }}">
+                        <span class="flex min-w-14 justify-center rounded-lg bg-primary-soft px-2 py-1 font-bold whitespace-nowrap text-primary">{{ $w->schoolClass->display_name }}</span>
+                        <span class="min-w-0 flex-1 leading-snug">
+                            <span class="block font-semibold">{{ $w->subject->displayName() }}</span>
+                            <span class="block text-sm text-slate-500">{{ $w->term->displayName() }} · {{ $w->submitter?->displayName() }}</span>
+                        </span>
+                        <span class="btn-primary btn-small shrink-0">{{ __('marks.check') }}</span>
+                    </a>
+                @endforeach
+            </div>
+        </section>
     @endif
 
     @if ($adminCards)

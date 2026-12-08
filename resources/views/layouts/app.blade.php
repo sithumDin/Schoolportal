@@ -16,26 +16,26 @@
 <html lang="{{ app()->getLocale() }}">
 <x-layouts::head :title="$title" />
 <body class="min-h-screen">
-    <aside class="no-print fixed inset-y-0 left-0 hidden w-64 flex-col overflow-y-auto border-r border-slate-200 bg-white p-3 lg:flex">
+    <aside class="no-print fixed inset-y-0 left-0 hidden w-64 flex-col overflow-y-auto bg-linear-to-b from-primary-dark to-blue-950 p-3 text-white lg:flex">
         <a href="{{ route('dashboard') }}" class="mb-4 flex items-center gap-3 px-1 leading-snug font-bold">
-            <img src="{{ $school->logoUrl() ?? '/icons/icon-192.png' }}" alt="" class="size-10 shrink-0 rounded-lg object-contain">
+            <img src="{{ $school->logoUrl() ?? '/icons/icon-192.png' }}" alt="" class="size-11 shrink-0 rounded-xl bg-white object-contain p-1">
             <span>{{ $school->schoolName() }}</span>
         </a>
         <nav class="flex-1 space-y-0.5 text-[0.95rem]">
             @foreach ([[['route' => 'dashboard', 'params' => [], 'label' => 'app.home', 'icon' => 'home', 'active' => 'dashboard'], ...$main], $admin] as $group)
-                @if ($loop->index === 1 && $group !== [])<div class="section-title px-3">{{ __('menu.admin') }}</div>@endif
+                @if ($loop->index === 1 && $group !== [])<div class="mt-5 mb-1 border-t border-white/15 px-3 pt-4 text-sm font-semibold text-blue-200">{{ __('menu.admin') }}</div>@endif
                 @foreach ($group as $item)
                     @php $on = \App\Support\Navigation::isActive($item); @endphp
-                    <a href="{{ route($item['route'], $item['params']) }}" @if ($on) aria-current="page" @endif @class(['flex min-h-10 items-center gap-3 rounded-xl px-3 py-1.5 leading-tight', 'bg-primary font-semibold text-white shadow-sm' => $on, 'text-slate-700 hover:bg-slate-100' => ! $on])><x-icon :name="$item['icon']" class="size-5" />{{ __($item['label']) }}</a>
+                    <a href="{{ route($item['route'], $item['params']) }}" @if ($on) aria-current="page" @endif @class(['flex min-h-10 items-center gap-3 rounded-xl px-3 py-1.5 leading-tight', 'bg-white font-semibold text-primary shadow-md' => $on, 'text-blue-50 hover:bg-white/10' => ! $on])><x-icon :name="$item['icon']" class="size-5" />{{ __($item['label']) }}</a>
                 @endforeach
             @endforeach
         </nav>
-        <div class="mt-4 border-t border-slate-200 pt-3">
-            <a href="{{ route('password.edit') }}" class="flex items-center gap-3 rounded-xl px-2 py-1.5 hover:bg-slate-100">
-                <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary"><x-icon name="user" class="size-5" /></span>
-                <span class="min-w-0 leading-tight"><span class="block truncate font-semibold">{{ $user->displayName() }}</span><span class="block text-sm text-slate-500">{{ $user->role->label() }}</span></span>
+        <div class="mt-4 border-t border-white/15 pt-3">
+            <a href="{{ route('password.edit') }}" class="flex items-center gap-3 rounded-xl px-2 py-1.5 hover:bg-white/10">
+                <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white"><x-icon name="user" class="size-5" /></span>
+                <span class="min-w-0 leading-tight"><span class="block truncate font-semibold">{{ $user->displayName() }}</span><span class="block text-sm text-blue-200">{{ $user->role->label() }}</span></span>
             </a>
-            <form method="POST" action="{{ route('logout') }}" class="mt-2">@csrf<button class="btn-secondary btn-small w-full">{{ __('app.logout') }}</button></form>
+            <form method="POST" action="{{ route('logout') }}" class="mt-2">@csrf<button class="btn btn-small w-full border-white/25 text-white hover:bg-white/10">{{ __('app.logout') }}</button></form>
         </div>
     </aside>
 

@@ -19,7 +19,7 @@ return [
     'import' => 'Excel ආයාතය',
     'holidays' => 'නිවාඩු දින',
     'settings' => 'සැකසුම්',
-    'audit' => 'වෙනස්කම් සටහන',
+    'audit' => 'ක්‍රියාකාරකම් සටහන',
     'change_password' => 'මුරපදය වෙනස් කරන්න',
     'classes_view' => 'සියලු පන්ති',
 ];

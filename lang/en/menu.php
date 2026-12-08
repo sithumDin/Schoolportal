@@ -19,7 +19,7 @@ return [
     'import' => 'Excel import',
     'holidays' => 'Holidays',
     'settings' => 'Settings',
-    'audit' => 'Audit log',
+    'audit' => 'Activity log',
     'change_password' => 'Change password',
     'classes_view' => 'All classes',
 ];
