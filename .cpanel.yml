@@ -1,0 +1,8 @@
+---
+# Runs when you click "Deploy HEAD Commit" in cPanel -> Git Version Control.
+# The repository is cloned straight into /home/sandala1/school, so nothing is copied.
+deployment:
+  tasks:
+    - /opt/cpanel/ea-php83/root/usr/bin/php artisan migrate --force
+    - /opt/cpanel/ea-php83/root/usr/bin/php artisan optimize:clear
+    - /opt/cpanel/ea-php83/root/usr/bin/php artisan optimize

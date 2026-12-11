@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'enter_marks' => 'Enter marks',
+    'edit_marks' => 'Edit marks',
+    'view_marks' => 'View marks',
+    'print_reports' => 'Print reports',
+    'mark_attendance' => 'Mark attendance',
+    'monthly' => 'Monthly summary',
+    'annual' => 'Annual summary',
+    'students' => 'Students',
+    'my_students' => 'Students of my class',
+    'admin' => 'Administration',
+    'years' => 'Academic years & terms',
+    'classes' => 'Classes',
+    'subjects' => 'Subjects',
+    'teachers' => 'Teachers',
+    'assignments' => 'Subject teachers',
+    'import' => 'Excel import',
+    'holidays' => 'Holidays',
+    'settings' => 'Settings',
+    'audit' => 'Activity log',
+    'change_password' => 'Change password',
+    'classes_view' => 'All classes',
+];
