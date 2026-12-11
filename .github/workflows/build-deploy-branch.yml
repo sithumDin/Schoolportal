@@ -1,0 +1,33 @@
+# Builds vendor/ and public/build/ and publishes the result to the `deploy` branch,
+# which cPanel's Git Version Control clones. Runs on every push to main.
+name: Build deploy branch
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, xml, zip, gd, curl, intl, bcmath, pdo_mysql
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: composer install --no-dev --optimize-autoloader --no-interaction --no-scripts
+      - run: npm ci && npm run build
+      - name: Publish to deploy branch
+        run: |
+          rm -rf node_modules tests docs .qodo .github
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout --orphan deploy
+          git add -A
+          git add -f vendor public/build
+          git commit -qm "Deploy build of ${GITHUB_SHA}"
+          git push -f origin deploy
