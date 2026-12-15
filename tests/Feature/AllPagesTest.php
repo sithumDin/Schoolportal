@@ -53,6 +53,8 @@ it('renders every page for every role', function (string $locale) {
         $this->get("/reports/$report?class={$class->id}&export=1")->assertOk()->assertDownload();
     }
 
+    $this->get("/reports/workbook?class={$class->id}")->assertOk()->assertDownload();
+    $this->get('/reports/workbooks')->assertOk()->assertDownload();
     $this->get("/attendance/monthly?class={$class->id}&export=1")->assertDownload();
     $this->get("/attendance/annual?class={$class->id}&export=1")->assertDownload();
 })->with(['si', 'en']);

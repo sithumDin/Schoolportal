@@ -61,6 +61,10 @@ it('limits a class teacher to their own class', function () {
     $this->get("/attendance?class=$other")->assertForbidden();
     $this->postJson("/attendance/$other", ['date' => '2026-12-09', 'absent' => []])->assertForbidden();
 
+    $this->get("/reports/workbook?class=$own")->assertOk()->assertDownload();
+    $this->get("/reports/workbook?class=$other")->assertForbidden();
+    $this->get('/reports/workbooks')->assertForbidden();
+
     foreach (['marks', 'progress', 'range1', 'range2', 'office', 'register'] as $report) {
         $this->get("/reports/$report?class=$other")->assertForbidden();
         $this->get("/reports/$report?class=$other&export=1")->assertForbidden();

@@ -17,5 +17,11 @@
             <a href="{{ route('attendance.monthly', ['class' => $class->id]) }}" class="card flex min-h-24 flex-col items-center justify-center gap-2 text-center font-semibold hover:border-primary"><x-icon name="calendar" class="size-7 text-primary" />{{ __('menu.monthly') }}</a>
             <a href="{{ route('attendance.annual', ['class' => $class->id]) }}" class="card flex min-h-24 flex-col items-center justify-center gap-2 text-center font-semibold hover:border-primary"><x-icon name="chart" class="size-7 text-primary" />{{ __('menu.annual') }}</a>
         </div>
+        <div class="mt-4 flex flex-wrap gap-3">
+            <a href="{{ route('reports.workbook', ['class' => $class->id, 'year' => $year->id]) }}" class="btn-primary">{{ __('reports.workbook') }}</a>
+            @if (auth()->user()->isAdmin() || auth()->user()->isViewer())
+                <a href="{{ route('reports.workbooks', ['year' => $year->id]) }}" class="btn-secondary">{{ __('reports.workbook_all') }}</a>
+            @endif
+        </div>
     @endif
 </x-layouts::app>

@@ -48,4 +48,9 @@ return [
     'absent_note' => 'AB = absent for the test',
     'common_note' => '* Not counted in total, average or rank',
     'unapproved' => 'Provisional: marks for :count subject(s) are not yet approved.',
+    'marks_short' => 'Marks',
+    'office_short' => 'Office',
+    'month' => 'Month',
+    'workbook' => 'Whole class workbook',
+    'workbook_all' => 'All classes (zip)',
 ];

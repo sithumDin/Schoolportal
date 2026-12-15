@@ -47,6 +47,8 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::post('/attendance/{class}', [AttendanceController::class, 'store'])->name('attendance.store');
 
         Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+        Route::get('/reports/workbook', [ReportController::class, 'workbook'])->name('reports.workbook');
+        Route::get('/reports/workbooks', [ReportController::class, 'workbooks'])->name('reports.workbooks');
         Route::get('/reports/{report}', [ReportController::class, 'show'])
             ->whereIn('report', ReportController::REPORTS)->name('reports.show');
 

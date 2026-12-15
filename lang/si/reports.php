@@ -48,4 +48,9 @@ return [
     'absent_note' => 'AB = පරීක්ෂණයට නොපැමිණි',
     'common_note' => '* එකතුව, සාමාන්‍යය හා ස්ථානය සඳහා ගණන් නොගැනේ',
     'unapproved' => 'තාවකාලිකයි: විෂය :count ක ලකුණු තවම අනුමත කර නැත.',
+    'marks_short' => 'ලකුණු',
+    'office_short' => 'Office',
+    'month' => 'මාසය',
+    'workbook' => 'සම්පූර්ණ පන්ති වාර්තාව (Excel)',
+    'workbook_all' => 'සියලු පන්ති (zip)',
 ];
